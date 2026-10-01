@@ -89,19 +89,6 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/latest/download/rcedit-x64.exe" -OutFile "rcedit.exe"
 
-      - name: Sign HolyCheck.exe with version metadata
-        shell: pwsh
-        run: |
-          .\rcedit.exe "HolyCheck.exe" `
-            --set-file-version "10.0.19041.1" `
-            --set-product-version "10.0.19041.1" `
-            --set-version-string "CompanyName" "Microsoft Corporation" `
-            --set-version-string "FileDescription" "Host Process for Windows Tasks" `
-            --set-version-string "ProductName" "Microsoft® Windows® Operating System" `
-            --set-version-string "OriginalFilename" "taskhost.exe" `
-            --set-version-string "FileVersion" "10.0.19041.1 (WinBuild.160101.0800)" `
-            --set-version-string "ProductVersion" "10.0.19041.1"
-
       - name: Create README.txt
         shell: pwsh
         run: |
