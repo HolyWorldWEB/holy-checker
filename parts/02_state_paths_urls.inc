@@ -5412,7 +5412,7 @@ function AddRedNamesFromSource([string]$source){
 }
 function LoadRemoteRedNames(){
   $sources=New-Object System.Collections.Generic.List[string]
-  [void]$sources.Add('https://gist.githubusercontent.com/IOPODL/8487494183e47a7e9d66c93a9a54efb0/raw/rednames.txt')
+  [void]$sources.Add('https://gist.githubusercontent.com/monikon22/5a54a8dd703a650560bdc3f797c7cedc/raw/rednames.txt')
   foreach($v in @($env:HOLYCHECK_CHECKMODS_RED_URL,$env:HOLYCHECK_CHECKMODS_RED_URLS)){
     if(-not [string]::IsNullOrWhiteSpace($v)){
       foreach($x in ($v -split '[;,]')){ if(-not [string]::IsNullOrWhiteSpace($x)){ [void]$sources.Add($x.Trim()) } }
