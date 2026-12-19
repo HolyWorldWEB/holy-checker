@@ -779,6 +779,9 @@ static bool DeleteFileOrFolderPermanent(const std::wstring& path)
     if (!(attr & FILE_ATTRIBUTE_DIRECTORY))
         return DeleteFileW(path.c_str()) || GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES;
 
+    if (attr & FILE_ATTRIBUTE_REPARSE_POINT)
+        return RemoveDirectoryW(path.c_str()) || GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES;
+
     std::wstring mask = CombinePath(path, L"*");
 
     WIN32_FIND_DATAW data{};
@@ -1611,7 +1614,7 @@ static void ScheduleSelfDeleteAndCloseProgram()
     std::wstring exe = exePath;
     std::wstring folder;
     size_t slash = exe.find_last_of(L"\\/");
-    if (slash != std::wstring::npos)
+    if (slash != std::wstring::npos && IsSafeHolyCheckDeletionTarget(exe.substr(0, slash)))
         folder = exe.substr(0, slash);
 
     wchar_t tempDir[MAX_PATH]{};
@@ -1769,7 +1772,7 @@ static void ScheduleFolderDeleteOnReboot(const std::wstring& path)
     if (attr == INVALID_FILE_ATTRIBUTES)
         return;
 
-    if (attr & FILE_ATTRIBUTE_DIRECTORY)
+    if ((attr & FILE_ATTRIBUTE_DIRECTORY) && !(attr & FILE_ATTRIBUTE_REPARSE_POINT))
     {
         std::wstring mask = CombinePath(path, L"*");
 
